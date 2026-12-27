@@ -16,9 +16,10 @@
 <body>
 <header>
   <a class="logo" href="#home" id="logo">DD__h58's character wiki</a>
-  <nav aria-label="Main"><a href="#characters">Characters</a><a href="#art">Artwork</a><a href="#comics">Comics</a><a href="#worlds">Worlds</a></nav>
-  <input id="q" type="search" placeholder="Search" aria-label="Search the wiki" autocomplete="off">
-  <a class="gear can" href="#manage">Settings</a>
+  <nav data-t="aria-label:Main" aria-label="Main"><a href="#characters" data-t="text:Characters">Characters</a><a href="#art" data-t="text:Artwork">Artwork</a><a href="#comics" data-t="text:Comics">Comics</a><a href="#worlds" data-t="text:Worlds">Worlds</a></nav>
+  <input id="q" data-t="placeholder:Search aria-label:Search_the_wiki" type="search" placeholder="Search" aria-label="Search the wiki" autocomplete="off">
+  <div class="lang"><button id="lang" type="button" aria-expanded="false" aria-controls="langs"><img id="lang-flag" class="flag" src="flag-gb.svg" alt=""><span id="lang-code">EN</span><svg viewBox="0 0 10 6" aria-hidden="true"><path d="M0 0h10L5 6z"/></svg></button><div id="langs"><button type="button" data-l="en" lang="en"><img class="flag" src="flag-gb.svg" alt="">English (EN)</button><button type="button" data-l="ko" lang="ko"><img class="flag" src="flag-kr.svg" alt="">한국어 (KO)</button></div></div>
+  <a class="gear can" href="#manage" data-t="text:Settings">Settings</a>
   <a class="me" href="https://www.instagram.com/dd__h58/" target="_blank" rel="noopener" aria-label="DD__h58 on Instagram" title="DD__h58 on Instagram"><img src="avatar.jpg" alt="" width="44" height="44"></a>
 </header>
 <main id="main"><p class="note">Opening the wiki.</p></main>
@@ -26,6 +27,7 @@
 <dialog id="ask"></dialog>
 <dialog id="box" aria-label="Image viewer"></dialog>
 <input id="file" type="file" accept="image/*" multiple hidden>
+<script src="lang.js"></script>
 <script src="github.js"></script>
 <script src="app.js"></script>
 </body>
