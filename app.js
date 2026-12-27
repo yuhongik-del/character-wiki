@@ -73,7 +73,7 @@ const people = l => `<div class="rels">${l.map(([x, t], i) => `<a href="${href('
 const art = (w, i) => { const m = (w.imgs || [])[0], n = (w.imgs || []).length; return `<a class="art" href="${href('works', w.id)}"><span class="pic t${tone(i + 1)}">${m ? `<img src="${blob(m.t || m.id)}" alt="" loading="lazy">` : PH}</span><h3>${h(nm(w))}</h3><small>${KIND[w.kind] || ''}${w.kind === 'comic' && w.ep ? ` ${h(w.ep)}` : ''}${n > 1 ? L(`, ${n} images`, `, ${n}장`) : ''}</small></a>` };
 const wall = (l, c = '') => `<div class="wall ${c}">${l.map(art).join('')}</div>`;
 /* comics stand on a shelf: the spine gets thicker with every page */
-const book = (w, i) => { const m = (w.imgs || [])[0], n = (w.imgs || []).length; return `<a class="book c${i % 3}" href="${href('works', w.id)}" style="--d:${30 + Math.min(n, 40) * .7}px"><span class="stand"><span class="vol"><span class="spine">${h(nm(w))}</span><span class="cover pic">${m ? `<img src="${blob(m.t || m.id)}" alt="" loading="lazy">` : PH}</span></span></span><span class="tag"><strong>${h(nm(w))}</strong><small>${h([w.series && w.ep ? L(`${T('Chapter')} ${w.ep}`, `${w.ep}화`) : '', n ? L(`${n} page${n > 1 ? 's' : ''}`, `${n}쪽`) : ''].filter(Boolean).join(', ') || T('Comic'))}</small></span></a>` };
+const book = (w, i) => { const m = (w.imgs || [])[0], n = (w.imgs || []).length; return `<a class="book c${i % 3}" href="${href('works', w.id)}" style="--d:${30 + Math.min(n, 40) * .7}px"><span class="stand"><span class="vol"><span class="spine">${h(nm(w))}</span><span class="cover pic">${m ? `<img src="${blob(m.t || m.id)}" alt="" loading="lazy">` : PH}</span></span></span><span class="tag"><strong>${h(nm(w))}</strong><small>${h([w.series && w.ep && nm(w) !== L(`Chapter ${w.ep}`, `${w.ep}화`) ? L(`${T('Chapter')} ${w.ep}`, `${w.ep}화`) : '', n ? L(`${n} page${n > 1 ? 's' : ''}`, `${n}쪽`) : ''].filter(Boolean).join(', ') || T('Comic'))}</small></span></a>` };
 const books = l => `<div class="shelf" tabindex="-1">${l.map(book).join('')}</div>`;
 const add = (col, label, extra = '') => `<button class="go can" data-a="new" data-v="${col}" ${extra}>${ic('plus')}${label}</button>`;
 const band = (c, t, inner, btn = '', p = '') => `<section class="b ${c}"><div class="hd"><div><h2 class="sl">${t}</h2>${p ? `<p>${p}</p>` : ''}</div>${btn}</div>${inner}</section>`;
@@ -275,6 +275,14 @@ const choose = p => { const d = $('ask'), l = ['characters', 'worlds', 'works'].
   d.querySelector('.pick').onclick = e => { const n = e.target.dataset.n; if (n) { d.close(); insert(p, `[[${n}]]`); $('f-' + p).focus() } }; d.showModal() };
 const show = i => { at = (i + shots.length) % shots.length; const many = shots.length > 1; $('box').innerHTML = `<div class="see"><img src="${blob(shots[at])}" alt="${L('Image', '그림')} ${at + 1}"></div><div class="row">${many ? '<button data-a="prev">' + T('Previous') + '</button>' : ''}${many ? `<span>${at + 1} / ${shots.length}</span><button data-a="next">${T('Next')}</button>` : ''}<button data-a="shut">${T('Close')}</button></div>`; if (!$('box').open) $('box').showModal() };
 $('box').addEventListener('keydown', e => { if (shots.length > 1 && /^Arrow(Left|Right)$/.test(e.key)) show(at + (e.key === 'ArrowRight' ? 1 : -1)) });
+// Swipe between pages. The picture follows the finger, then either turns the page or springs back.
+let drag = null;
+$('box').addEventListener('pointerdown', e => { if (drag) { drag.img.style.translate = ''; drag = null; return } const img = $('box').querySelector('.see:not(.z) img'); if (e.pointerType === 'mouse' || !e.isPrimary || !img || shots.length < 2 || e.target.closest('button')) return; drag = { img, x: e.clientX, t: e.timeStamp, d: 0 }; img.style.transition = 'none' });
+$('box').addEventListener('pointermove', e => { if (drag && e.isPrimary) { drag.d = e.clientX - drag.x; drag.img.style.translate = drag.d + 'px' } });
+const drop_ = e => { if (!drag || !e.isPrimary) return; const { img, d, t } = drag; drag = null;
+  if (e.type === 'pointerup' && (Math.abs(d) > innerWidth * .25 || Math.abs(d) > 24 && Math.abs(d) / (e.timeStamp - t) > .35)) { show(at + (d < 0 ? 1 : -1)); if (!calm.matches) $('box').querySelector('.see img').animate([{ translate: `${d < 0 ? 28 : -28}%`, opacity: 0 }, { translate: '0', opacity: 1 }], { duration: 220, easing: 'cubic-bezier(.23,1,.32,1)' }) }
+  else { img.style.transition = calm.matches ? 'none' : 'translate .2s cubic-bezier(.23,1,.32,1)'; img.style.translate = '' } };
+for (const k of ['pointerup', 'pointercancel']) $('box').addEventListener(k, drop_);
 $('box').addEventListener('click', e => { if (e.target.tagName === 'IMG') e.target.parentNode.classList.toggle('z') });
 
 /* ---------- actions ---------- */
