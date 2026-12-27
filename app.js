@@ -55,7 +55,7 @@ const body = x => secs(x).map((s, i) => `<section id="sec${i}">${s.t ? `<h2>${h(
 
 /* ---------- pieces ---------- */
 const PH = '<span class="ph"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16"/><circle cx="8.500" cy="9.500" r="1.700"/><path d="m3.500 18 5.500-5 3.500 3 4-4.500 4.500 4.500"/></svg></span>';
-const skin = c => `--a:${color(c)};--on:${on(c)};--p:${color(c) === BASE ? '#f5a2b4' : `color-mix(in srgb,${color(c)} 40%,#fff)`}`;
+const skin = c => `--a:${color(c)};--on:${on(c)};--p:${color(c) === BASE ? '#f5a2b4' : `color-mix(in srgb,${color(c)} 40%,#fff)`};--dot:${on(c) === INK ? '#1f174024' : '#0006'}`;
 const face = (x, full, strip) => { if (!x.portrait) return PH; const p = `${+(x.px ?? 50)}% ${strip ? +(x.ey ?? 42) : +(x.py ?? 20)}%`; return `<img src="${blob((!full && x.portrait.t) || x.portrait.id)}" alt="" loading="lazy" style="object-position:${p};transform:scale(${+(x.pz ?? 1)});transform-origin:${p}">` };
 const fit = (t, max) => `style="font-size:min(${max}px,${(100 / (Math.max(...String(t).split(/\s+/).map(w => [...w].reduce((n, c) => n + (c > '\u1100' ? 1 : .4), 0)), 1))).toFixed(1)}cqw)"`;
 const order = () => D.characters.slice().sort((a, b) => (a.created || 0) - (b.created || 0) || (a.id < b.id ? -1 : 1));
@@ -307,6 +307,38 @@ for (const t of ['dragover', 'dragleave', 'drop']) document.addEventListener(t, 
 for (const t of ['mouseover', 'mouseout', 'focusin', 'focusout']) main.addEventListener(t, e => { const a = e.target.closest('.duo [data-n]'); if (a) for (const o of a.closest('.duo').querySelectorAll(`[data-n="${a.dataset.n}"]`)) o.classList.toggle('hit', /over|in$/.test(t)) });
 addEventListener('pagehide', keep);
 
+/* ---------- motion ----------
+   One idea: a picture is a comic panel being inked. Everything is visible without this code,
+   plays once per visit to a page, and is skipped when the device asks for reduced motion. */
+const calm = matchMedia('(prefers-reduced-motion:reduce)'), fine = matchMedia('(hover:hover) and (pointer:fine)');
+let from = null; const seen = new Set();
+// The picture you pick grows into the large picture of the page it opens.
+main.addEventListener('click', e => { const a = e.target.closest('a[href^="#"]'); from = a?.querySelector('.pic') || null }, true);
+const turn = paint => {
+  const f = from; from = null; if (!document.startViewTransition || calm.matches || document.hidden) return paint();
+  if (f?.isConnected) f.style.viewTransitionName = 'panel'; let t;
+  const v = document.startViewTransition(() => { paint(); t = f && main.querySelector('.open .pic, .leaf .pic, .leaf button'); if (t) t.style.viewTransitionName = 'panel' });
+  v.ready.catch(() => {}); v.finished.catch(() => {}).then(() => { if (t) t.style.viewTransitionName = '' }) };
+const eye = new IntersectionObserver(l => { for (const x of l) if (x.isIntersecting) { eye.unobserve(x.target); x.target.classList.replace('pre', 'ink') } }, { rootMargin: '0px 0px -18% 0px' });
+const enter = first => {
+  eye.disconnect(); if (calm.matches) return;
+  if (first && main.querySelector('.hero')) main.querySelector('.hero').classList.add('first');
+  main.querySelectorAll('.sheet, .main5, .rels, .shelf').forEach((g, n) => {
+    const k = location.hash + n; if (seen.has(k)) return; seen.add(k);
+    const kids = [...g.children], top = kids[0]?.offsetTop, cols = kids.filter(c => c.offsetTop === top).length || 1;
+    kids.forEach((c, i) => c.style.setProperty('--i', Math.min(7, i % cols + Math.floor(i / cols))));   // sweep corner to corner
+    g.classList.add('pre'); eye.observe(g) }) };
+// Large pictures lean a little towards the pointer. The follow is eased, and the loop stops once it settles.
+const lean = { x: 0, y: 0, tx: 0, ty: 0, on: 0, box: null };
+const leanStep = () => { const l = lean; l.x += (l.tx - l.x) * .12; l.y += (l.ty - l.y) * .12; const pic = l.box?.querySelector('.pic > *'), svg = pic?.querySelector('svg');
+  const done = Math.abs(l.tx - l.x) + Math.abs(l.ty - l.y) < .002; if (done) { l.x = l.tx; l.y = l.ty }
+  if (pic) pic.style.translate = `${-l.x * 20}px ${-l.y * 14}px`; if (svg) svg.style.translate = `${l.x * 44}px ${l.y * 32}px`;
+  if (done || !l.box?.isConnected) l.on = 0; else requestAnimationFrame(leanStep) };
+const leanTo = (x, y) => { lean.tx = x; lean.ty = y; if (!lean.on) { lean.on = 1; requestAnimationFrame(leanStep) } };
+main.addEventListener('pointermove', e => { if (!fine.matches || calm.matches) return; const b = e.target.closest('.hero, .open');
+  if (b) { if (b !== lean.box) { lean.box = b; lean.x = lean.y = 0 } const r = b.getBoundingClientRect(); leanTo((e.clientX - r.left) / r.width - .5, (e.clientY - r.top) / r.height - .5) } else if (lean.box && (lean.tx || lean.ty)) leanTo(0, 0) });
+main.addEventListener('pointerleave', () => { if (lean.box) leanTo(0, 0) });
+
 /* ---------- routing and data ---------- */
 const route = () => {
   document.documentElement.style.cssText = skin(); $('logo').textContent = site().title || NAME; const q = $('q').value.trim().toLowerCase();
@@ -316,7 +348,7 @@ const route = () => {
   if (failed || live.size < COLS.length) { main.innerHTML = `<p class="note">${failed || 'Opening the wiki.'}</p>` + (failed ? foot() : ''); return }
   main.innerHTML = q ? searchView(q) : m ? V[m[1]](m[2]) : ['home', 'characters', 'art', 'comics', 'worlds', 'manage'].includes(s) ? V[s]() : V.home();
   if (!q && s !== 'home' && s !== 'manage') main.insertAdjacentHTML('beforeend', foot()) };
-addEventListener('hashchange', () => { if (E) { if (E.dirty) keep(); close_() } $('q').value = ''; $('box').open && $('box').close(); route(); scrollTo(0, 0) });
+addEventListener('hashchange', () => { if (E) { if (E.dirty) keep(); close_() } $('q').value = ''; $('box').open && $('box').close(); turn(() => { route(); scrollTo(0, 0); enter() }) });
 
 const start = async () => {
   GH.onData = n => { for (const c of COLS) { D[c] = n[c] || []; live.add(c) } };
@@ -327,6 +359,6 @@ const start = async () => {
     if (!GH.owner) { failed = 'The wiki could not be loaded. Check your connection and reload the page.'; return route() }
     db = assets = null; GH.owner = false; document.body.classList.remove('edit'); toast(why(e), 9000);
     try { await GH.load() } catch { failed = 'The wiki could not be loaded. Check your connection and reload the page.' } }
-  route() };
+  route(); enter(true) };
 route(); start();
 }
