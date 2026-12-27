@@ -1,0 +1,699 @@
+{
+ "characters": [
+  {
+   "id": "ex-char-1-br",
+   "sample": true,
+   "created": 1798382000000,
+   "updated": 1798382000000,
+   "name": "Character 01",
+   "sub": "",
+   "line": "A short introduction goes here.",
+   "color": "",
+   "world": "sample-p1",
+   "tags": [],
+   "pin": true,
+   "portrait": null,
+   "px": 50,
+   "py": 20,
+   "pz": 1,
+   "fields": [
+    {
+     "k": "Age",
+     "v": "To be written"
+    },
+    {
+     "k": "Height",
+     "v": "To be written"
+    },
+    {
+     "k": "Birthday",
+     "v": "To be written"
+    },
+    {
+     "k": "Occupation",
+     "v": "To be written"
+    }
+   ],
+   "rels": [
+    {
+     "id": "ex-char-2-1d",
+     "label": "Relationship"
+    },
+    {
+     "id": "ex-char-3-l",
+     "label": "Relationship"
+    },
+    {
+     "id": "ex-char-4-6b",
+     "label": "Relationship"
+    },
+    {
+     "id": "ex-char-5-k",
+     "label": "Relationship"
+    }
+   ],
+   "secs": [
+    {
+     "t": "Overview",
+     "b": "Introduce the character here: who they are, where they first appear, and what people notice first.\n\nA link to another page looks like this: [[Character 02]]."
+    },
+    {
+     "t": "Personality",
+     "b": "- Likes\n- Dislikes\n- Habits and quirks\n\n> A line they would say goes here"
+    },
+    {
+     "t": "Background",
+     "b": "Tell the longer story here. Hide endings and secrets ||behind a spoiler like this||."
+    }
+   ]
+  },
+  {
+   "id": "ex-char-2-1d",
+   "sample": true,
+   "created": 1798382060000,
+   "updated": 1798382060000,
+   "name": "Character 02",
+   "sub": "",
+   "line": "A short introduction goes here.",
+   "color": "",
+   "world": "sample-p1",
+   "tags": [],
+   "pin": true,
+   "portrait": null,
+   "px": 50,
+   "py": 20,
+   "pz": 1,
+   "fields": [
+    {
+     "k": "Age",
+     "v": "To be written"
+    },
+    {
+     "k": "Height",
+     "v": "To be written"
+    },
+    {
+     "k": "Birthday",
+     "v": "To be written"
+    },
+    {
+     "k": "Occupation",
+     "v": "To be written"
+    }
+   ],
+   "rels": [
+    {
+     "id": "ex-char-1-br",
+     "label": "Relationship"
+    }
+   ],
+   "secs": [
+    {
+     "t": "Overview",
+     "b": "Introduce the character here: who they are, where they first appear, and what people notice first."
+    },
+    {
+     "t": "Personality",
+     "b": "- Likes\n- Dislikes\n- Habits and quirks\n\n> A line they would say goes here"
+    },
+    {
+     "t": "Background",
+     "b": "Tell the longer story here. Hide endings and secrets ||behind a spoiler like this||."
+    }
+   ]
+  },
+  {
+   "id": "ex-char-3-l",
+   "sample": true,
+   "created": 1798382120000,
+   "updated": 1798382120000,
+   "name": "Character 03",
+   "sub": "",
+   "line": "A short introduction goes here.",
+   "color": "",
+   "world": "sample-p1",
+   "tags": [],
+   "pin": true,
+   "portrait": null,
+   "px": 50,
+   "py": 20,
+   "pz": 1,
+   "fields": [
+    {
+     "k": "Age",
+     "v": "To be written"
+    },
+    {
+     "k": "Height",
+     "v": "To be written"
+    },
+    {
+     "k": "Birthday",
+     "v": "To be written"
+    },
+    {
+     "k": "Occupation",
+     "v": "To be written"
+    }
+   ],
+   "rels": [],
+   "secs": [
+    {
+     "t": "Overview",
+     "b": "Introduce the character here: who they are, where they first appear, and what people notice first."
+    },
+    {
+     "t": "Personality",
+     "b": "- Likes\n- Dislikes\n- Habits and quirks\n\n> A line they would say goes here"
+    },
+    {
+     "t": "Background",
+     "b": "Tell the longer story here. Hide endings and secrets ||behind a spoiler like this||."
+    }
+   ]
+  },
+  {
+   "id": "ex-char-4-6b",
+   "sample": true,
+   "created": 1798382180000,
+   "updated": 1798382180000,
+   "name": "Character 04",
+   "sub": "",
+   "line": "A short introduction goes here.",
+   "color": "",
+   "world": "sample-p1",
+   "tags": [],
+   "pin": true,
+   "portrait": null,
+   "px": 50,
+   "py": 20,
+   "pz": 1,
+   "fields": [
+    {
+     "k": "Age",
+     "v": "To be written"
+    },
+    {
+     "k": "Height",
+     "v": "To be written"
+    },
+    {
+     "k": "Birthday",
+     "v": "To be written"
+    },
+    {
+     "k": "Occupation",
+     "v": "To be written"
+    }
+   ],
+   "rels": [],
+   "secs": [
+    {
+     "t": "Overview",
+     "b": "Introduce the character here: who they are, where they first appear, and what people notice first."
+    },
+    {
+     "t": "Personality",
+     "b": "- Likes\n- Dislikes\n- Habits and quirks\n\n> A line they would say goes here"
+    },
+    {
+     "t": "Background",
+     "b": "Tell the longer story here. Hide endings and secrets ||behind a spoiler like this||."
+    }
+   ]
+  },
+  {
+   "id": "ex-char-5-k",
+   "sample": true,
+   "created": 1798382240000,
+   "updated": 1798382240000,
+   "name": "Character 05",
+   "sub": "",
+   "line": "A short introduction goes here.",
+   "color": "",
+   "world": "sample-p1",
+   "tags": [],
+   "pin": true,
+   "portrait": null,
+   "px": 50,
+   "py": 20,
+   "pz": 1,
+   "fields": [
+    {
+     "k": "Age",
+     "v": "To be written"
+    },
+    {
+     "k": "Height",
+     "v": "To be written"
+    },
+    {
+     "k": "Birthday",
+     "v": "To be written"
+    },
+    {
+     "k": "Occupation",
+     "v": "To be written"
+    }
+   ],
+   "rels": [],
+   "secs": [
+    {
+     "t": "Overview",
+     "b": "Introduce the character here: who they are, where they first appear, and what people notice first."
+    },
+    {
+     "t": "Personality",
+     "b": "- Likes\n- Dislikes\n- Habits and quirks\n\n> A line they would say goes here"
+    },
+    {
+     "t": "Background",
+     "b": "Tell the longer story here. Hide endings and secrets ||behind a spoiler like this||."
+    }
+   ]
+  },
+  {
+   "id": "ex-char-6-2",
+   "sample": true,
+   "created": 1798382300000,
+   "updated": 1798382300000,
+   "name": "Character 06",
+   "sub": "",
+   "line": "",
+   "color": "",
+   "world": "sample-p1",
+   "tags": [],
+   "pin": false,
+   "portrait": null,
+   "px": 50,
+   "py": 20,
+   "pz": 1,
+   "fields": [],
+   "rels": [],
+   "secs": [
+    {
+     "t": "Overview",
+     "b": "Introduce the character here: who they are, where they first appear, and what people notice first."
+    }
+   ]
+  },
+  {
+   "id": "ex-char-7-3",
+   "sample": true,
+   "created": 1798382360000,
+   "updated": 1798382360000,
+   "name": "Character 07",
+   "sub": "",
+   "line": "",
+   "color": "",
+   "world": "sample-p2",
+   "tags": [],
+   "pin": false,
+   "portrait": null,
+   "px": 50,
+   "py": 20,
+   "pz": 1,
+   "fields": [],
+   "rels": [],
+   "secs": [
+    {
+     "t": "Overview",
+     "b": "Introduce the character here: who they are, where they first appear, and what people notice first."
+    }
+   ]
+  },
+  {
+   "id": "ex-char-8-2o",
+   "sample": true,
+   "created": 1798382420000,
+   "updated": 1798382420000,
+   "name": "Character 08",
+   "sub": "",
+   "line": "",
+   "color": "",
+   "world": "sample-p2",
+   "tags": [],
+   "pin": false,
+   "portrait": null,
+   "px": 50,
+   "py": 20,
+   "pz": 1,
+   "fields": [],
+   "rels": [],
+   "secs": [
+    {
+     "t": "Overview",
+     "b": "Introduce the character here: who they are, where they first appear, and what people notice first."
+    }
+   ]
+  },
+  {
+   "id": "ex-char-9",
+   "sample": true,
+   "created": 1798382480000,
+   "updated": 1798382480000,
+   "name": "Character 09",
+   "sub": "",
+   "line": "",
+   "color": "",
+   "world": "sample-p2",
+   "tags": [],
+   "pin": false,
+   "portrait": null,
+   "px": 50,
+   "py": 20,
+   "pz": 1,
+   "fields": [],
+   "rels": [],
+   "secs": [
+    {
+     "t": "Overview",
+     "b": "Introduce the character here: who they are, where they first appear, and what people notice first."
+    }
+   ]
+  },
+  {
+   "id": "ex-char-10",
+   "sample": true,
+   "created": 1798382540000,
+   "updated": 1798382540000,
+   "name": "Character 10",
+   "sub": "",
+   "line": "",
+   "color": "",
+   "world": "sample-p2",
+   "tags": [],
+   "pin": false,
+   "portrait": null,
+   "px": 50,
+   "py": 20,
+   "pz": 1,
+   "fields": [],
+   "rels": [],
+   "secs": [
+    {
+     "t": "Overview",
+     "b": "Introduce the character here: who they are, where they first appear, and what people notice first."
+    }
+   ]
+  },
+  {
+   "id": "ex-char-11",
+   "sample": true,
+   "created": 1798382600000,
+   "updated": 1798382600000,
+   "name": "Character 11",
+   "sub": "",
+   "line": "",
+   "color": "",
+   "world": "sample-p2",
+   "tags": [],
+   "pin": false,
+   "portrait": null,
+   "px": 50,
+   "py": 20,
+   "pz": 1,
+   "fields": [],
+   "rels": [],
+   "secs": [
+    {
+     "t": "Overview",
+     "b": "Introduce the character here: who they are, where they first appear, and what people notice first."
+    }
+   ]
+  },
+  {
+   "id": "ex-char-12",
+   "sample": true,
+   "created": 1798382660000,
+   "updated": 1798382660000,
+   "name": "Character 12",
+   "sub": "",
+   "line": "",
+   "color": "",
+   "world": "sample-p2",
+   "tags": [],
+   "pin": false,
+   "portrait": null,
+   "px": 50,
+   "py": 20,
+   "pz": 1,
+   "fields": [],
+   "rels": [],
+   "secs": [
+    {
+     "t": "Overview",
+     "b": "Introduce the character here: who they are, where they first appear, and what people notice first."
+    }
+   ]
+  },
+  {
+   "id": "ex-char-13",
+   "sample": true,
+   "created": 1798382720000,
+   "updated": 1798382720000,
+   "name": "Character 13",
+   "sub": "",
+   "line": "",
+   "color": "",
+   "world": "",
+   "tags": [],
+   "pin": false,
+   "portrait": null,
+   "px": 50,
+   "py": 20,
+   "pz": 1,
+   "fields": [],
+   "rels": [],
+   "secs": [
+    {
+     "t": "Overview",
+     "b": "Introduce the character here: who they are, where they first appear, and what people notice first."
+    }
+   ]
+  },
+  {
+   "id": "ex-char-14",
+   "sample": true,
+   "created": 1798382780000,
+   "updated": 1798382780000,
+   "name": "Character 14",
+   "sub": "",
+   "line": "",
+   "color": "",
+   "world": "",
+   "tags": [],
+   "pin": false,
+   "portrait": null,
+   "px": 50,
+   "py": 20,
+   "pz": 1,
+   "fields": [],
+   "rels": [],
+   "secs": [
+    {
+     "t": "Overview",
+     "b": "Introduce the character here: who they are, where they first appear, and what people notice first."
+    }
+   ]
+  },
+  {
+   "id": "ex-char-15",
+   "sample": true,
+   "created": 1798382840000,
+   "updated": 1798382840000,
+   "name": "Character 15",
+   "sub": "",
+   "line": "",
+   "color": "",
+   "world": "",
+   "tags": [],
+   "pin": false,
+   "portrait": null,
+   "px": 50,
+   "py": 20,
+   "pz": 1,
+   "fields": [],
+   "rels": [],
+   "secs": [
+    {
+     "t": "Overview",
+     "b": "Introduce the character here: who they are, where they first appear, and what people notice first."
+    }
+   ]
+  }
+ ],
+ "works": [
+  {
+   "id": "sample-w1",
+   "sample": true,
+   "created": 1798383200000,
+   "updated": 1798383200000,
+   "title": "Concept art",
+   "kind": "concept",
+   "series": "",
+   "ep": "",
+   "body": "",
+   "chars": [
+    "ex-char-1-br"
+   ],
+   "imgs": []
+  },
+  {
+   "id": "sample-w2",
+   "sample": true,
+   "created": 1798383260000,
+   "updated": 1798383260000,
+   "title": "Illustration",
+   "kind": "illust",
+   "series": "",
+   "ep": "",
+   "body": "",
+   "chars": [
+    "ex-char-2-1d"
+   ],
+   "imgs": []
+  },
+  {
+   "id": "sample-w3",
+   "sample": true,
+   "created": 1798383320000,
+   "updated": 1798383320000,
+   "title": "Sketch",
+   "kind": "sketch",
+   "series": "",
+   "ep": "",
+   "body": "",
+   "chars": [
+    "ex-char-3-l"
+   ],
+   "imgs": []
+  },
+  {
+   "id": "sample-w4",
+   "sample": true,
+   "created": 1798383380000,
+   "updated": 1798383380000,
+   "title": "Illustration 2",
+   "kind": "illust",
+   "series": "",
+   "ep": "",
+   "body": "",
+   "chars": [
+    "ex-char-1-br"
+   ],
+   "imgs": []
+  },
+  {
+   "id": "sample-w5",
+   "sample": true,
+   "created": 1798383440000,
+   "updated": 1798383440000,
+   "title": "Concept art 2",
+   "kind": "concept",
+   "series": "",
+   "ep": "",
+   "body": "",
+   "chars": [
+    "ex-char-1-br"
+   ],
+   "imgs": []
+  },
+  {
+   "id": "sample-w6",
+   "sample": true,
+   "created": 1798383500000,
+   "updated": 1798383500000,
+   "title": "Sketch 2",
+   "kind": "sketch",
+   "series": "",
+   "ep": "",
+   "body": "",
+   "chars": [
+    "ex-char-1-br"
+   ],
+   "imgs": []
+  },
+  {
+   "id": "sample-m1",
+   "sample": true,
+   "created": 1798383800000,
+   "updated": 1798383800000,
+   "title": "Chapter 1",
+   "kind": "comic",
+   "series": "Comic series",
+   "ep": "1",
+   "body": "",
+   "chars": [
+    "ex-char-1-br",
+    "ex-char-2-1d"
+   ],
+   "imgs": []
+  },
+  {
+   "id": "sample-m2",
+   "sample": true,
+   "created": 1798383860000,
+   "updated": 1798383860000,
+   "title": "Chapter 2",
+   "kind": "comic",
+   "series": "Comic series",
+   "ep": "2",
+   "body": "",
+   "chars": [
+    "ex-char-1-br",
+    "ex-char-3-l"
+   ],
+   "imgs": []
+  },
+  {
+   "id": "sample-m3",
+   "sample": true,
+   "created": 1798383920000,
+   "updated": 1798383920000,
+   "title": "Chapter 3",
+   "kind": "comic",
+   "series": "Comic series",
+   "ep": "3",
+   "body": "",
+   "chars": [
+    "ex-char-1-br",
+    "ex-char-4-6b"
+   ],
+   "imgs": []
+  }
+ ],
+ "worlds": [
+  {
+   "id": "sample-p1",
+   "sample": true,
+   "created": 1798384460000,
+   "updated": 1798384460000,
+   "name": "World 1",
+   "line": "Describe the setting in a sentence or two.",
+   "color": "",
+   "secs": [
+    {
+     "t": "Overview",
+     "b": "Write down what its characters share: the time, the place, the rules."
+    }
+   ]
+  },
+  {
+   "id": "sample-p2",
+   "sample": true,
+   "created": 1798384520000,
+   "updated": 1798384520000,
+   "name": "World 2",
+   "line": "Describe the setting in a sentence or two.",
+   "color": "",
+   "secs": [
+    {
+     "t": "Overview",
+     "b": "Write down what its characters share: the time, the place, the rules."
+    }
+   ]
+  }
+ ],
+ "site": []
+}
