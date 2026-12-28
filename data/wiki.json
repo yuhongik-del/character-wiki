@@ -698,9 +698,12 @@
  "site": [
   {
    "id": "main",
-   "title": "DD__h58's character wiki",
+   "title": "DD__h58's wiki",
    "intro": "",
-   "color": "#e8c511"
+   "color": "#cd139c",
+   "ko": {
+    "intro": ""
+   }
   }
  ]
 }
