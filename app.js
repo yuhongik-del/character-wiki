@@ -16,7 +16,7 @@ const raw = (col, id) => RAW[col].find(x => x.id === id);
 let db, assets, downloads, live = new Set(), failed = '', E = null, shots = [], at = 0, usage = null;
 const F = Object.assign({ world: '', tag: '', sort: '', kind: '' }, store.get('filters2'));
 
-const ICON = { up: 'm6 11 6-6 6 6M12 5v14', down: 'm6 13 6 6 6-6M12 19V5', left: 'm11 6-6 6 6 6M5 12h14', right: 'm13 6 6 6-6 6M19 12H5', x: 'M6 6l12 12M18 6 6 18', plus: 'M12 5v14M5 12h14', pen: 'M4 20l1-4L16.500 4.500a2.100 2.100 0 0 1 3 3L8 19z' };
+const ICON = { pause: 'M9 5v14M15 5v14', play: 'M8 5l11 7-11 7z', up: 'm6 11 6-6 6 6M12 5v14', down: 'm6 13 6 6 6-6M12 19V5', left: 'm11 6-6 6 6 6M5 12h14', right: 'm13 6 6 6-6 6M19 12H5', x: 'M6 6l12 12M18 6 6 18', plus: 'M12 5v14M5 12h14', pen: 'M4 20l1-4L16.500 4.500a2.100 2.100 0 0 1 3 3L8 19z' };
 const ic = n => `<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="${ICON[n]}"/></svg>`;
 
 /* ---------- lookups ---------- */
@@ -90,9 +90,9 @@ const world = (w, i) => { const m = order().filter(c => c.world === w.id);
   return `<section class="b ${i % 2 ? 'k' : ''}"><div class="duo ${i % 2 ? '' : 'rev'}"><div class="side"><h2 class="sl">${h(nm(w))}</h2>${w.line ? `<p>${h(w.line)}</p>` : ''}${m.length ? names(m) : '<p>' + T('No characters here yet.') + '</p>'}<div class="row"><a class="btn" href="${href('worlds', w.id)}">${T('Read about this world')}</a></div></div>${m.length ? sheet(m.slice(0, 12)) : `<div class="tile t1"><span class="pic">${PH}</span></div>`}</div></section>` };
 const V = {
   home() {
-    const s = site(), all = order(), star = all.filter(c => c.pin), five = (star.length ? star : all).slice(0, 5), f = five[0], title = s.title || NAME;
+    const s = site(), all = order(), star = all.filter(c => c.pin), five = (star.length ? star : all).slice(0, 5), title = s.title || NAME;
     const pics = D.works.filter(w => w.kind !== 'comic').sort(byNewest), com = D.works.filter(w => w.kind === 'comic').sort(byNewest);
-    return `<section class="hero">${f ? `<a class="pic t2" href="${href('characters', f.id)}" aria-label="${h(nm(f))}">${face(f, 1)}</a>` : `<div class="pic t2">${PH}</div>`}<div class="say"><h1 ${fit(title, 200)}>${h(title).split(' ').map(w => `<span>${w}</span>`).join(' ')}</h1><p>${h(s.intro || T('Profiles, artwork and comics for every original character, all in one place.'))}</p>${add('characters', T('Add character'))}</div></section>` +
+    return `<section class="hero" style="--dim-a:${dimOf(s)}"><div class="pic"><div class="slides" aria-hidden="true">${slide(now_())}</div></div>${shows().length > 1 ? `<button class="hold" data-a="hold" aria-pressed="${still}" aria-label="${T('Stop the pictures')}">${ic(still ? 'play' : 'pause')}</button>` : ''}<div class="say"><h1 ${fit(title, 200)}>${h(title).split(' ').map(w => `<span>${w}</span>`).join(' ')}</h1><p>${h(s.intro || T('Profiles, artwork and comics for every original character, all in one place.'))}</p>${add('characters', T('Add character'))}</div></section>` +
       (five.length ? `<div class="strip a"><h2>${T('Main characters')}</h2></div><section class="b main5">${five.map((c, i) => `<a href="${href('characters', c.id)}">${stand(c, i)}<h3>${h(nm(c))}</h3><p>${h(c.line)}</p></a>`).join('')}</section>` : '') +
       `<section class="b k"><div class="duo"><div class="side"><h2 class="sl">${T('Characters')}</h2><p class="dim">${T('Every character in the wiki. Pick a name or a picture.')}</p>${all.length ? names(all.slice(0, 30)) : '<p>' + T('No characters yet. Add the first one to start the wiki.') + '</p>'}${all.length > 15 ? '<div class="row"><a class="btn" href="#characters">' + T('See all characters') + '</a></div>' : ''}</div>${all.length ? sheet(all.slice(0, 15)) : ''}</div></section>` +
       D.worlds.slice(0, 2).map((w, i) => world(w, i * 2)).join('') +
@@ -151,6 +151,7 @@ const V = {
     const mb = n => (n / 1048576).toFixed(n < 1e7 ? 1 : 0) + ' MB', u = usage?.usage, un = usage ? unused() : [], ex = samples();
     return `<div class="ed" style="padding-bottom:80px"><h1>${T('Settings')}</h1>
       <form class="fs" data-a="site"><h2>${T('Site')}</h2><label><span>${T('Site name')}</span><input id="s-title" maxlength="60" value="${h(s.title || NAME)}"></label><label><span>${T('Introduction')}</span><textarea id="s-intro" rows="3">${h(s.intro || '')}</textarea></label><label><span>${T('Introduction in Korean')}</span><textarea id="s-ko" rows="3">${h(s.ko?.intro || '')}</textarea></label><label class="row"><input type="color" id="s-color" value="${color(s.color)}"> ${T('Site accent color')}</label><div><button class="go">${T('Save')}</button></div></form>
+      <div class="fs" id="hero-ed">${heroEdit()}</div>
       ${ex.length ? `<div class="fs"><h2>${T('Sample pages')}</h2><p>${L(`${ex.length} sample pages are filling the site for now. Edit them one by one, or delete them all. Pages you have saved yourself stay.`, `예시 문서 ${ex.length}개가 자리를 채우고 있어요. 하나씩 고쳐 쓰거나 모두 지울 수 있어요. 직접 저장한 문서는 남아요.`)}</p><div><button data-a="clear">${T('Delete all samples')}</button></div></div>` : ''}
       <div class="fs"><h2>${T('Image storage')}</h2>${u ? `<div class="meter"><i style="width:${Math.min(100, u.bytes / u.maxBytes * 100)}%"></i></div><p>${L(`${mb(u.bytes)} of ${mb(u.maxBytes)} used, ${u.files} files`, `${mb(u.maxBytes)} 중 ${mb(u.bytes)} 사용, 파일 ${u.files}개`)}</p><p>${L(`GitHub Pages holds up to 1 GB. Not used on any page: ${un.length} (${mb(un.reduce((a, b) => a + b.sizeBytes, 0))})`, `GitHub Pages에는 1GB까지 담을 수 있어요. 안 쓰는 그림: ${un.length}개 (${mb(un.reduce((a, b) => a + b.sizeBytes, 0))})`)}</p>${un.length ? '<div><button data-a="sweep">' + T('Delete unused images') + '</button></div>' : ''}` : `<p>${usage === false ? T('Storage details could not be loaded.') : T('Checking storage.')}</p>`}</div>
       ${downloads ? '<div class="fs"><h2>' + T('Backup') + '</h2><p>' + T('Download all text and settings as one file. Images are not included, so keep your originals.') + '</p><div><button data-a="backup">' + T('Download backup') + '</button></div></div>' : ''}
@@ -305,7 +306,7 @@ const A = {
   more(v) { E.data[v].push(clone({ secs: { t: '', b: '' }, fields: { k: '', v: '' }, rels: { id: '', label: '' } }[v])); touch(); drawEdit(); const l = E.data[v].length - 1; $(`f-${v}.${l}.${{ secs: 't', fields: 'k', rels: 'id' }[v]}`)?.focus() },
   char(v, b) { const c = E.data.chars, i = c.indexOf(v); i < 0 ? c.push(v) : c.splice(i, 1); touch(); b.setAttribute('aria-pressed', i < 0) },
   noface() { E.data.portrait = null; touch(); drawEdit() },
-  pick(v) { const f = $('file'); f.value = ''; f.multiple = v === 'imgs'; f.onchange = () => take(f.files, v); f.click() },
+  pick(v) { const f = $('file'); f.value = ''; f.multiple = v === 'imgs' || v === 'hero'; f.onchange = () => v === 'hero' ? takeHero(f.files) : take(f.files, v); f.click() },
   't-bold'(p) { wrap(p, '**', '**') }, 't-spoiler'(p) { wrap(p, '||', '||') }, 't-head'(p) { wrap(p, '## ', '', 1) }, 't-list'(p) { wrap(p, '- ', '', 1) }, 't-quote'(p) { wrap(p, '> ', '', 1) }, 't-link'(p) { choose(p) }, 't-image'(p) { A.pick(p) },
   peek(p) { const d = $('ask'); d.onclose = null; d.innerHTML = `<div class="text">${rich(at_(p)) || '<p>' + T('Nothing written yet.') + '</p>'}</div><form method="dialog" style="margin-top:20px"><button>${T('Close')}</button></form>`; d.showModal() },
   async del() { const me = E, old = raw(me.col, me.id); if (!old || !await ask(L(`Delete “${nm(old)}”?`, `‘${nm(old)}’ 문서를 지울까요?`), T('Uploaded images stay in storage. You can undo this right after deleting.'), T('Delete page'))) return; const { id, ...d } = clone(old);
@@ -313,6 +314,11 @@ const A = {
     clearTimeout(touch.t); store.set(dkey(), null); close_(); go('#' + { characters: 'characters', works: old.kind === 'comic' ? 'comics' : 'art', worlds: 'worlds' }[me.col]);
     toast(T('Page deleted.'), 12000, [T('Undo'), async () => { try { await db.doc(me.col + '/' + id).set(d); toast(T('Page restored.')) } catch (e) { toast(why(e)) } }]) },
   zoom(v) { shots = [...new Set([...main.querySelectorAll('[data-a=zoom]')].map(b => b.dataset.v).filter(Boolean))]; if (v && !shots.includes(v)) shots = [v]; if (shots.length) show(Math.max(0, shots.indexOf(v))) },
+  hold() { still = !still; const b = main.querySelector('.hold'); b.innerHTML = ic(still ? 'play' : 'pause'); b.setAttribute('aria-pressed', still) },
+  focus(i, el, e) { const b = el.getBoundingClientRect(); if (!e.detail) return; const c = v => Math.round(Math.min(100, Math.max(0, v))); Object.assign(heroOf().list[i], { fx: c((e.clientX - b.left) / b.width * 100), fy: c((e.clientY - b.top) / b.height * 100) }); drawHero() },
+  unhero(i) { heroOf().list.splice(+i, 1); drawHero() },
+  async savehero() { if (up.n) return toast(T('Images are still uploading. Save when they finish.')); if (!live.has('site')) return toast(T('The wiki is still loading.')); const x = heroOf(); toast(T('Saving.'), 0);
+    try { await db.pull(); await db.doc('site/main').set({ title: NAME, ...raw('site', 'main'), hero: x.list, dim: x.dim }); H = null; bag = []; usage = null; if (location.hash === '#manage') $('hero-ed').innerHTML = heroEdit(); toast(T('Saved. Visitors will see it in a minute or two.'), 6000) } catch (e) { toast(why(e)) } },
   prev() { show(at - 1) }, next() { show(at + 1) }, shut() { $('box').close() },
   spoil(v, b) { b.classList.toggle('on') }, jump(v) { $('sec' + v).scrollIntoView() },
   kind(v) { F.kind = v; store.set('filters2', F); route() },
@@ -324,19 +330,48 @@ const A = {
 };
 document.addEventListener('click', e => {
   const l = e.target.closest('a[href^="#"]'); 
-  const b = e.target.closest('[data-a]:not(form)'); if (b) A[b.dataset.a]?.(b.dataset.v, b);
+  const b = e.target.closest('[data-a]:not(form)'); if (b) A[b.dataset.a]?.(b.dataset.v, b, e);
   if (l) { $('q').value = ''; if (E) { if (E.dirty) { keep(); toast(T('Draft kept. Open the editor again to continue.')) } close_() } if (l.hash === location.hash) { route(); scrollTo(0, 0) } } });
 document.addEventListener('keydown', e => { if (e.target.matches?.('.sp') && /^( |Enter)$/.test(e.key)) { e.preventDefault(); e.target.classList.toggle('on') } if (E && (e.ctrlKey || e.metaKey) && e.key === 's') { e.preventDefault(); save() } });
 document.addEventListener('submit', async e => { const a = e.target.dataset.a; if (!a) return; e.preventDefault(); if (a === 'save') return save();
   if (a === 'signin') { const t = $('token').value.trim(); if (!t) return $('token').focus(); toast(T('Checking your key.'), 0); try { await GH.signIn(t); location.reload() } catch (x) { toast(x?.code === 'signed_out' ? T('GitHub does not recognise this key. Copy it again.') : why(x), 9000) } return }
-  if (!live.has('site')) return toast(T('The wiki is still loading.')); try { await db.pull(); await db.doc('site/main').set({ title: $('s-title').value.trim(), intro: $('s-intro').value.trim(), color: $('s-color').value, ko: { intro: $('s-ko').value.trim() } }); toast(T('Saved.')) } catch (x) { toast(why(x)) } });
+  if (!live.has('site')) return toast(T('The wiki is still loading.')); try { await db.pull(); await db.doc('site/main').set({ ...raw('site', 'main'), title: $('s-title').value.trim(), intro: $('s-intro').value.trim(), color: $('s-color').value, ko: { intro: $('s-ko').value.trim() } }); toast(T('Saved.')) } catch (x) { toast(why(x)) } });
 document.addEventListener('input', e => { const t = e.target, p = t.dataset?.p;
+  if (t.id === 's-dim') { const x = heroOf(); x.dim = +t.value; x.dirty = true; $('s-dimv').textContent = x.dim + '%'; $('huns').hidden = false; for (const d of document.querySelectorAll('.dimmer')) d.style.opacity = x.dim / 100 }
   if (t.id === 'q') return route();
   if (E && p) { put(p, t.type === 'checkbox' ? t.checked : t.value); if (t.dataset.redraw) drawEdit(); else if (/^p[xyz]$/.test(p) && $('crop2')) { $('crop').innerHTML = face(E.data); $('crop2').outerHTML = stand(E.data, 0, 'div', ' id="crop2"') } } });
 document.addEventListener('change', e => { const m = e.target.id?.match(/^f-(world|tag|sort|kind)$/); if (m && !E) { F[m[1]] = e.target.value; store.set('filters2', F); route(); $(e.target.id)?.focus() } });
-for (const t of ['dragover', 'dragleave', 'drop']) document.addEventListener(t, e => { const d = e.target.closest?.('.drop'); if (t !== 'dragleave') e.preventDefault(); d?.classList.toggle('over', t === 'dragover'); if (t === 'drop' && d) take(e.dataTransfer.files, d.dataset.drop) });
+for (const t of ['dragover', 'dragleave', 'drop']) document.addEventListener(t, e => { const d = e.target.closest?.('.drop'); if (t !== 'dragleave') e.preventDefault(); d?.classList.toggle('over', t === 'dragover'); if (t === 'drop' && d) d.dataset.drop === 'hero' ? takeHero(e.dataTransfer.files) : take(e.dataTransfer.files, d.dataset.drop) });
 for (const t of ['mouseover', 'mouseout', 'focusin', 'focusout']) main.addEventListener(t, e => { const a = e.target.closest('.duo [data-n]'); if (a) for (const o of a.closest('.duo').querySelectorAll(`[data-n="${a.dataset.n}"]`)) o.classList.toggle('hit', /over|in$/.test(t)) });
 addEventListener('pagehide', keep);
+
+/* ---------- opening pictures ----------
+   The owner's own pictures fill the opening, dimmed under the title, and follow each other in a shuffled order. */
+const dimOf = s => Math.min(85, Math.max(0, +(s.dim ?? 45))) / 100;
+const shows = () => { const l = site().hero; return l?.length ? l : [0, 1, 2] };   // three empty frames stand in until there are pictures
+let bag = [], cur = null, still = false;
+const next = () => { const l = shows(), k = x => x.id ?? x; if (!bag.length) { bag = l.slice(); for (let i = bag.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [bag[i], bag[j]] = [bag[j], bag[i]] } if (cur != null && bag.length > 1 && k(bag[0]) === k(cur)) bag.push(bag.shift()) } return bag.shift() };
+const now_ = () => { const k = x => x.id ?? x, l = shows(); if (cur == null || !l.some(x => k(x) === k(cur))) { bag = []; cur = null; cur = next() } return cur };
+const slide = x => `<div class="slide${x.id ? '' : ' t' + x}">${x.id ? `<img src="${blob(x.id)}" alt="" style="object-position:${+(x.fx ?? 50)}% ${+(x.fy ?? 50)}%">` : PH}</div>`;
+const turnSlide = async () => { const b = main.querySelector('.slides'); if (!b || still || calm.matches || document.hidden || E || shows().length < 2 || b.getBoundingClientRect().bottom < 80) return;
+  const x = next(), d = document.createElement('div'); d.innerHTML = slide(x); const n = d.firstChild, img = n.querySelector('img');
+  if (img) try { await img.decode() } catch { return }
+  if (!b.isConnected || still) { bag.unshift(x); return } cur = x; b.append(n);
+  n.animate([{ clipPath: 'polygon(-25% 0,0 0,-25% 100%,-25% 100%)' }, { clipPath: 'polygon(-25% 0,125% 0,100% 100%,-25% 100%)' }], { duration: 900, easing: 'cubic-bezier(.77,0,.175,1)' }).finished.then(() => { while (b.children.length > 1 && b.firstChild !== n) b.firstChild.remove() }, () => {}) };
+setInterval(turnSlide, 6500);
+// Settings: a working copy, saved with its own button.
+let H = null;
+const heroOf = () => H ||= { list: clone(raw('site', 'main')?.hero || []), dim: Math.round(dimOf(raw('site', 'main') || {}) * 100), dirty: false };
+const heroEdit = () => { const x = heroOf(); return `<h2>${T('Opening pictures')}</h2><p>${T('These fill the top of the home page and change in a random order. Wide pictures fit best. Select the part of a picture that should always stay in view.')}</p>
+  ${x.list.length ? `<div class="shots">${x.list.map((m, i) => `<div class="shot hs"><button type="button" data-a="focus" data-v="${i}" aria-label="${T('Set the part to keep in view')}"><img src="${blob(m.t || m.id)}" alt="${L('Image', '그림')} ${i + 1}"><i style="left:${+(m.fx ?? 50)}%;top:${+(m.fy ?? 50)}%"></i><span class="dimmer" style="opacity:${x.dim / 100}"></span></button><button type="button" class="sq" data-a="unhero" data-v="${i}" aria-label="${T('Remove this image')}">${ic('x')}</button></div>`).join('')}</div>` : ''}
+  ${drop('hero', T('Upload images'))}<label><span>${T('Dimming')} <output id="s-dimv">${x.dim}%</output></span><input type="range" id="s-dim" min="0" max="85" step="5" value="${x.dim}"></label>
+  <div class="row"><button type="button" class="go" data-a="savehero">${T('Save')}</button><b id="huns" ${x.dirty ? '' : 'hidden'}>${T('Not saved yet')}</b></div>` };
+const drawHero = () => { heroOf().dirty = true; if ($('hero-ed')) $('hero-ed').innerHTML = heroEdit() };
+const takeHero = async files => { files = [...files].filter(f => f.type.startsWith('image/') || /\.(heic|heif|png|jpe?g|gif|webp)$/i.test(f.name)); if (!files.length || !assets) return; heroOf(); up.n++; const bad = [];
+  for (let i = 0; i < files.length; i++) { toast(L(`Uploading image ${i + 1} of ${files.length}`, `그림 올리는 중 (${i + 1}/${files.length})`), 0);
+    try { const { black, cut, cap, ...m } = await one(files[i]); H.list.push({ ...m, fx: 50, fy: 50 }); drawHero() }
+    catch (e) { bad.push(files[i].name + ': ' + (e?.code === 'decode' ? T('this browser cannot open the format. Use PNG or JPG.') : why(e))); if (/rate|signed|denied/.test(e?.code)) break } }
+  up.n--; toast(bad.length ? bad.join(' ') : T('Images added. Save the page to keep them.'), bad.length ? 9000 : 3500) };
 
 /* ---------- motion ----------
    One idea: a picture is a comic panel being inked. Everything is visible without this code,
