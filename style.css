@@ -263,3 +263,12 @@ h1,h2,.text blockquote{text-wrap:balance}
 .hs{position:relative}.hs>button:first-child{position:relative;display:block;width:100%;padding:0;border:0;cursor:crosshair}.shot.hs img{height:auto;width:100%;margin:0}.hs i{position:absolute;z-index:1;width:20px;height:20px;margin:-10px;border-radius:50%;border:3px solid #fff;box-shadow:0 0 0 2px var(--k),inset 0 0 0 2px var(--k)}.hs .sq{position:absolute;right:0;top:0;z-index:2;background:#fff}.dimmer{position:absolute;inset:0;background:var(--k)}#huns{color:#a8231b;font-size:14.5px}
 @media(hover:hover) and (pointer:fine){.hold:hover{background:var(--k)}}
 @media(max-width:820px){.hero .ph{place-content:start center;padding:22% 0 0}}
+/* tablets: logo, search, language and profile share one row; the menu row below stays while scrolling */
+@media(min-width:601px) and (max-width:820px){header{top:-60px}#q,header .gear{order:0}#q{flex:0 1 260px;margin-left:auto}.logo{margin-right:0}
+.main5{grid-template-columns:repeat(6,minmax(0,1fr));gap:30px 14px}.main5 a{grid-column:span 2;text-align:center}.main5 a:nth-child(-n+2){grid-column:span 3}.main5 .pic,.main5 a:nth-child(-n+2) .pic{aspect-ratio:1}.main5 a:nth-child(-n+2) .pic{aspect-ratio:1.15}
+.hero{min-height:min(760px,72svh)}.hero .say{width:62%}}
+@media(max-width:600px){#q{flex-basis:calc(100% - 120px)}}
+/* tablets: a see-through character is shown whole, standing on the bottom edge, instead of being sliced at the side */
+@media(min-width:821px) and (max-width:1180px){.open .whole img{object-fit:contain;object-position:50% 100%!important;transform:none!important}}
+/* touch: room for a finger */
+@media(hover:none){.names a{min-height:44px;align-items:center}.logo{padding-block:8px}dd a{display:inline-block;padding-block:12px;margin-block:-12px}.toc a{min-width:44px}}
