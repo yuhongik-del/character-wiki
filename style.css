@@ -268,7 +268,24 @@ h1,h2,.text blockquote{text-wrap:balance}
 .main5{grid-template-columns:repeat(6,minmax(0,1fr));gap:30px 14px}.main5 a{grid-column:span 2;text-align:center}.main5 a:nth-child(-n+2){grid-column:span 3}.main5 .pic,.main5 a:nth-child(-n+2) .pic{aspect-ratio:1}.main5 a:nth-child(-n+2) .pic{aspect-ratio:1.15}
 .hero{min-height:min(760px,72svh)}.hero .say{width:62%}}
 @media(max-width:600px){#q{flex-basis:calc(100% - 120px)}}
-/* tablets: a see-through character is shown whole, standing on the bottom edge, instead of being sliced at the side */
-@media(min-width:821px) and (max-width:1180px){.open .whole img{object-fit:contain;object-position:50% 100%!important;transform:none!important}}
 /* touch: room for a finger */
 @media(hover:none){.names a{min-height:44px;align-items:center}.logo{padding-block:8px}dd a{display:inline-block;padding-block:12px;margin-block:-12px}.toc a{min-width:44px}}
+
+/* character opening: the frame from the home page, grown to the full screen. Their colour behind them, their facts on a dark panel cut at a slant */
+.open{position:relative;overflow:clip;grid-template-columns:55fr 45fr}
+.open::before{content:"";position:absolute;inset:0;background:var(--a);clip-path:polygon(0 0,61% 0,49% 100%,0 100%)}
+.open .pic{background:none;clip-path:polygon(0 0,100% 0,calc(100%*49/61) 100%,0 100%);margin-right:-10.9%;min-width:0;width:auto;justify-self:stretch}
+.open button.pic{min-width:0;width:auto;border-radius:0}
+.open .ph{background:none}
+.open .whole{clip-path:none;margin-right:0;overflow:visible}
+.open .whole img{top:30px;height:calc(100% - 30px);object-fit:contain;object-position:0 100%!important;transform:none!important;transform-origin:30% 55%!important;filter:drop-shadow(3px 0 #fff) drop-shadow(-3px 0 #fff) drop-shadow(0 -3px #fff)}
+.who .no{color:var(--p)}.who dl{border-top-color:var(--p)}.who dl div{border-bottom-color:#ffffff2e}.who dd a{text-decoration-color:var(--p)}.who .btn,.who button{background:#fff;color:var(--k);border-color:#fff}
+/* section names stand beside their text and stay while it scrolls */
+@media(min-width:821px){.bio{display:block}.toc{position:static;display:flex;flex-wrap:wrap;gap:4px 28px;margin-bottom:44px}.toc:empty{display:none}
+.text section{display:grid;grid-template-columns:3fr 8fr;column-gap:clamp(28px,5vw,72px);align-items:start}.text section>*{grid-column:2;min-width:0}.text section>h2{grid-column:1;grid-row:1/span 60;position:sticky;top:92px;margin:0;line-height:.95;overflow-wrap:anywhere}
+.text section+section{margin-top:0;border-top:4px solid var(--k);padding-top:34px}.text section{padding-bottom:64px}.text section:last-of-type{padding-bottom:0}.text section>h2+*{margin-top:0}
+.text>p.dim{margin-left:calc((100% - clamp(28px,5vw,72px))*3/11 + clamp(28px,5vw,72px))}
+.text{font-size:17px}.text blockquote{font-size:clamp(40px,4.6vw,64px);line-height:1}}
+@media(max-width:820px){.open{grid-template-columns:minmax(0,1fr)}.open::before{clip-path:none}.open .pic,.open button.pic{margin:0;width:100%;clip-path:none;aspect-ratio:1.04}.open .whole img{top:18px;height:calc(100% - 18px)}
+.who{margin-top:-44px;padding-top:70px;background:var(--k);clip-path:polygon(0 44px,100% 0,100% 100%,0 100%)}}
+@media(min-width:601px) and (max-width:820px){.open .pic,.open button.pic{aspect-ratio:1.15}}
