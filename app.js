@@ -183,7 +183,7 @@ const openEdit = (col, id, preset) => {
   drawEdit(); scrollTo(0, 0) };
 const at_ = p => p.split('.').reduce((o, k) => o?.[k], E.data) ?? '';
 const put = (p, v) => { const k = p.split('.'), l = k.pop(); k.reduce((o, i) => o[i] ??= {}, E.data)[l] = v; touch() };
-const touch = () => { E.dirty = true; clearTimeout(touch.t); touch.t = setTimeout(keep, 400); 0 };
+const touch = () => { E.dirty = true; if ($('uns')) $('uns').hidden = false; clearTimeout(touch.t); touch.t = setTimeout(keep, 400); 0 };
 const keep = () => { if (E?.dirty) store.set(dkey(), { id: E.id, base: E.base, data: E.data }) };
 const fld = (p, label, o = {}) => `<label><span>${label}</span><input id="f-${p}" data-p="${p}" value="${h(at_(p))}" ${o.type ? `type="${o.type}"` : ''} placeholder="${h(o.ph || '')}" ${o.list ? `list="${o.list}"` : ''}>${o.help ? `<small>${o.help}</small>` : ''}</label>`;
 const mv = (p, i, n) => `<button type="button" class="sq" data-a="up" data-v="${p}.${i}" aria-label="${T('Move up')}" ${i ? '' : 'disabled'}>${ic('up')}</button><button type="button" class="sq" data-a="down" data-v="${p}.${i}" aria-label="${T('Move down')}" ${i < n - 1 ? '' : 'disabled'}>${ic('down')}</button><button type="button" class="sq" data-a="rm" data-v="${p}.${i}" aria-label="${T('Remove')}">${ic('x')}</button>`;
@@ -213,7 +213,7 @@ const drawEdit = () => {
   if (E.tab === 'ko') s = koEdit();
   const what = E.col === 'works' ? KIND[d.kind].toLowerCase() : L(WORD[E.col], { characters: '캐릭터', worlds: '세계관' }[E.col]);
   main.innerHTML = `<form class="ed" data-a="save"><h1>${E.fresh ? L('New ', '새 ') + what : L('Edit ' + h(nm(d)), h(nm(d)) + ' 편집')}</h1><div class="row tabs" role="group" aria-label="${T('Page language')}" style="margin-top:22px">${[['', T('Main text'), 'gb'], ['ko', T('Korean'), 'kr']].map(([k, t, g]) => `<button type="button" data-a="tab" data-v="${k}" aria-pressed="${k === (E.tab || '')}"><img class="flag" src="flag-${g}.svg" alt="">${t}</button>`).join('')}</div>${E.draft ? '<div class="warn row">' + T('This is your unsaved draft.') + ' <button type="button" data-a="drop-draft">' + T('Discard draft') + '</button></div>' : ''}${s}
-    <div class="bar row"><button class="go">${T('Save')}</button><button type="button" data-a="cancel">${T('Close')}</button>${E.fresh ? '' : '<button type="button" class="del" data-a="del">' + T('Delete page') + '</button>'}</div></form>`;
+    <div class="bar row"><b id="uns" ${E.dirty || E.draft ? '' : 'hidden'}>${T('Not saved yet')}</b><button class="go">${T('Save')}</button><button type="button" data-a="cancel">${T('Close')}</button>${E.fresh ? '' : '<button type="button" class="del" data-a="del">' + T('Delete page') + '</button>'}</div></form>`;
   const n = fid && $(fid); if (n && main.contains(n)) { n.focus({ preventScroll: true }); try { n.setSelectionRange(a, b) } catch {} } };
 
 const why = e => ({ signed_out: T('GitHub did not accept your key. It may have expired. Open Settings, sign out and enter a new key. Your text is kept as a draft.'), denied: T('Your key cannot write to this wiki. Create one with Contents set to Read and write.'), rate_limited: T('GitHub is asking for a short break. Try again in a few minutes.'), conflict: T('The wiki changed while saving. Save again.'), missing: T('An uploaded image was not kept by GitHub. Remove it and upload it again.'), too_large: T('This image is too large. Keep files under 25 MB.') }[e?.code] || T('The connection failed. Try again in a moment.'));
@@ -237,8 +237,13 @@ const go = t => { if (location.hash === t) route(); else location.hash = t };
 
 /* ---------- images ---------- */
 const up = { n: 0 };
-const toBlob = (img, max, q) => { const k = Math.min(1, max / Math.max(img.naturalWidth, img.naturalHeight)), c = document.createElement('canvas'); c.width = Math.max(1, img.naturalWidth * k); c.height = Math.max(1, img.naturalHeight * k); const g = c.getContext('2d'); g.fillStyle = '#fff'; g.fillRect(0, 0, c.width, c.height); g.imageSmoothingQuality = 'high'; g.drawImage(img, 0, 0, c.width, c.height);
-  const to = t => new Promise(r => c.toBlob(r, t, q)); return to('image/webp').then(b => b?.type === 'image/webp' ? b : to('image/jpeg')) };
+const toBlob = (img, max, q) => { const k = Math.min(1, max / Math.max(img.naturalWidth, img.naturalHeight)), c = document.createElement('canvas'); c.width = Math.max(1, img.naturalWidth * k); c.height = Math.max(1, img.naturalHeight * k); const g = c.getContext('2d'); g.imageSmoothingQuality = 'high'; g.drawImage(img, 0, 0, c.width, c.height);
+  const to = t => new Promise(r => c.toBlob(r, t, q)); return to('image/webp').then(b => b?.type === 'image/webp' ? b : look_(img).clear ? to('image/png') : to('image/jpeg')) };
+// A small copy tells whether a picture has see-through parts, or a solid black border where they may have been lost.
+const look_ = img => { const n = 48, c = document.createElement('canvas'); c.width = c.height = n; const g = c.getContext('2d', { willReadFrequently: true }); g.drawImage(img, 0, 0, n, n); const p = g.getImageData(0, 0, n, n).data;
+  let clear = false, dark = 0, edge = 0; const black = i => p[i] + p[i + 1] + p[i + 2] < 24 && p[i + 3] > 250;
+  for (let y = 0; y < n; y++) for (let x = 0; x < n; x++) { const i = (y * n + x) * 4; if (p[i + 3] < 250) clear = true; if (!x || !y || x === n - 1 || y === n - 1) { edge++; if (black(i)) dark++ } }
+  return { clear, black: !clear && dark / edge > .5 && black(0) && black((n - 1) * 4) } };
 // Pictures are redrawn at web size, which also drops camera data such as location. GIFs stay as they are so they keep moving.
 const one = async f => {
   const u = URL.createObjectURL(f), img = new Image();
@@ -247,19 +252,19 @@ const one = async f => {
     const gif = f.type === 'image/gif'; if (gif && f.size > 25e6) throw { code: 'too_large' };
     const src = gif ? f : await toBlob(img, 2400, .92), id = await assets.upload(src), k = gif ? 1 : Math.min(1, 2400 / Math.max(img.naturalWidth, img.naturalHeight));
     const t = Math.max(img.naturalWidth, img.naturalHeight) > 900 ? await assets.upload(await toBlob(img, 900, .86)) : id;
-    return { id, t, w: Math.round(img.naturalWidth * k), h: Math.round(img.naturalHeight * k), cap: '' }
+    return { id, t, w: Math.round(img.naturalWidth * k), h: Math.round(img.naturalHeight * k), cap: '', black: look_(img).black }
   } finally { URL.revokeObjectURL(u) } };
 const take = async (files, to) => {
   const me = E; files = [...files].filter(f => f.type.startsWith('image/') || /\.(heic|heif|png|jpe?g|gif|webp)$/i.test(f.name)); if (!me || !files.length) return;
   if (to === 'imgs') files.sort((a, b) => a.name.localeCompare(b.name, { numeric: true })); else files = files.slice(0, 1);
-  up.n++; const bad = [];
+  up.n++; const bad = []; let black = false;
   for (let i = 0; i < files.length; i++) {
     toast(L(`Uploading image ${i + 1} of ${files.length}`, `그림 올리는 중 (${i + 1}/${files.length})`), 0);
-    try { const m = await one(files[i]); if (E !== me) { up.n--; return toast(T('Upload stopped because the editor was closed.')) }
+    try { const m = await one(files[i]); black ||= m.black; delete m.black; if (E !== me) { up.n--; return toast(T('Upload stopped because the editor was closed.')) }
       if (to === 'imgs') me.data.imgs.push(m); else if (to === 'portrait') Object.assign(me.data, { portrait: m, px: 50, py: 20, ey: 42, pz: 1 }); else insert(to, `\n![](img:${m.id})\n`);
       touch(); drawEdit() }
     catch (e) { bad.push(files[i].name + ': ' + (e?.code === 'decode' ? T('this browser cannot open the format. Use PNG or JPG.') : why(e))); if (/rate|signed|denied/.test(e?.code)) break } }
-  up.n--; usage = null; toast(bad.length ? bad.join(' ') : T('Images added. Save the page to keep them.'), bad.length ? 9000 : 3500) };
+  up.n--; usage = null; toast(bad.length ? bad.join(' ') : black ? T('Added, but this file has a solid black background. If it should be see-through, export it again as a PNG with transparency. Save the page to keep it.') : T('Images added. Save the page to keep them.'), bad.length ? 9000 : black ? 14000 : 3500) };
 const insert = (p, t) => { const e = $('f-' + p), v = at_(p), i = e?.selectionEnd ?? v.length; put(p, v.slice(0, i) + t + v.slice(i)); if (e) { e.value = at_(p); e.setSelectionRange(i + t.length, i + t.length) } };
 const wrap = (p, a, b, line) => { const e = $('f-' + p); let s = e.selectionStart, n = e.selectionEnd, v = e.value; if (line) { s = v.lastIndexOf('\n', s - 1) + 1; const m = v.slice(s, n).split('\n').map(l => a + l).join('\n'); e.value = v.slice(0, s) + m + v.slice(n); e.setSelectionRange(s + m.length, s + m.length) } else { e.value = v.slice(0, s) + a + v.slice(s, n) + b + v.slice(n); e.setSelectionRange(s + a.length, n + a.length) } e.focus(); put(p, e.value) };
 const all = () => JSON.stringify(RAW) + (() => { try { return Object.entries(localStorage).filter(k => k[0].startsWith('draft:')).join() } catch { return '' } })();
