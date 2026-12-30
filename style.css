@@ -65,8 +65,8 @@ nav a[aria-current],.gear[aria-current]{box-shadow:inset 0 -4px var(--a)}
 .hero .pic{min-height:380px}.say,.who{container-type:inline-size}.hero .say{display:flex;flex-direction:column;align-items:end;justify-content:end;text-align:right;padding:48px max(20px,calc(50vw - 620px)) 56px 32px;gap:20px;position:relative;z-index:1}
 .hero h1{line-height:1;text-transform:none;width:100%}.hero h1 span{display:block}.hero p{max-width:40ch}
 .hero .ph{background:radial-gradient(circle,#ffffff14 1.3px,#0000 1.7px) 0 0/7px 7px,var(--k)!important}.hero .ph svg{width:96px}
-.main5{display:grid;grid-template-columns:repeat(5,1fr);gap:0 6px;padding-block:clamp(38px,5vw,64px) clamp(48px,6vw,80px)}
-.main5 a{text-decoration:none;text-align:center}.main5 .pic{aspect-ratio:1.9;border-bottom:4px solid var(--a)}
+.main5{display:grid;grid-template-columns:repeat(5,1fr);gap:0 14px;padding-block:clamp(56px,6.5vw,88px) clamp(48px,6vw,80px)}
+.main5 a{text-decoration:none;text-align:center}.main5 .pic{aspect-ratio:1}
 .main5 img{filter:grayscale(1) contrast(1.08)}.main5 h3{margin:14px 0 6px}.main5 p{font-size:14px;line-height:1.6;padding-inline:8px}
 @media(hover:hover) and (pointer:fine){.main5 a:hover img{filter:none}.main5 a:hover h3{text-decoration:underline;text-decoration-color:var(--a);text-decoration-thickness:3px;text-underline-offset:5px}}
 .duo{display:grid;grid-template-columns:5fr 6fr;gap:clamp(28px,6vw,90px);align-items:start}
@@ -152,7 +152,7 @@ button:active,.btn:active{transform:scale(.97)}button:disabled{opacity:.3;cursor
 .pick{display:flex;flex-wrap:wrap;gap:6px;max-height:240px;overflow:auto;padding:3px}.pick button{min-height:40px;padding:0 13px}.pick [aria-pressed=true]{background:var(--k);color:#fff}
 .drop{border:2px dashed #8d84a6;padding:30px 18px;text-align:center;transition:background-color .15s ease}.drop p{margin-top:9px;color:var(--dim);font-size:14.5px}.drop.over{background:var(--h);border-color:var(--a)}
 .shots{display:grid;grid-template-columns:repeat(auto-fill,minmax(168px,1fr));gap:14px}.shot img{width:100%;height:170px;object-fit:contain;background:var(--h);margin-bottom:6px}.shot .row{gap:0;justify-content:space-between;flex-wrap:nowrap}
-.crop{display:grid;grid-template-columns:200px minmax(0,1fr);gap:22px}.crop>div:first-child{display:grid;gap:6px;align-content:start}.crop .pic{aspect-ratio:1/1.12}.crop .pic+.pic{aspect-ratio:1.9}
+.crop{display:grid;grid-template-columns:200px minmax(0,1fr);gap:22px}.crop>div:first-child{display:grid;gap:6px;align-content:start}.crop .pic{aspect-ratio:1/1.12}.crop .main5{display:block;padding:0}.crop .main5 .pic{aspect-ratio:1}
 .bar{position:sticky;bottom:0;z-index:4;background:#fff;padding:14px 0;border-top:4px solid var(--k);margin-top:20px}
 .warn{background:var(--h);padding:10px 10px 10px 16px;margin-top:22px;justify-content:space-between}
 .del{margin-left:auto;color:#a8231b;border-color:transparent}
@@ -180,13 +180,22 @@ dialog::backdrop{background:#1f1740cc}#ask h2{font-size:38px}#ask p{margin:12px 
 .art .pic>*{transition:transform .28s var(--ease-out)}
 .hit .ph::before,a:focus-visible .ph::before{transform:none}.hit .ph svg,a:focus-visible .ph svg{color:var(--si,var(--on))}
 .hit img{scale:1.06}.tile.hit b,.tile:focus-visible b{transform:scale(1.35)}
-.main5 .pic::after{content:"";position:absolute;inset:auto 0 0;height:5px;background:var(--k);transform:scaleX(0);transform-origin:0 50%;transition:transform .28s var(--ease-out)}
 .me img{transition:rotate .28s var(--ease-out)}
 @media(hover:hover) and (pointer:fine){
 a:not(.hero a):hover .ph::before{transform:none}a:not(.hero a):hover .ph svg{color:var(--si,var(--on))}
 .tile:hover img,.rels a:hover img,.main5 a:hover img{scale:1.06}.rels a:hover img{filter:none;mix-blend-mode:normal!important}
-.tile:hover b{transform:scale(1.35)}.art:hover .pic>*{transform:scale(1.05)}.main5 a:hover .pic::after{transform:none}.me:hover img{rotate:-8deg}
+.tile:hover b{transform:scale(1.35)}.art:hover .pic>*{transform:scale(1.05)}.me:hover img{rotate:-8deg}
 .hero .pic>*,.open .pic>*{scale:1.07}}
+
+/* main characters step out of the frame: the frame is open at the top only, so the feet and sides stay cut */
+.main5 .cut,.main5 .ph{overflow:visible;clip-path:inset(-50% 0 0)}.main5 .pic:has(.ph){overflow:visible}
+.main5 .cut{background:radial-gradient(circle,#1f174026 1.3px,#0000 1.7px) 0 0/7px 7px,var(--g)}.main5 .cut.t1{background:radial-gradient(circle,var(--dot) 1.3px,#0000 1.7px) 0 0/7px 7px,var(--a)}.main5 .cut.t2{background:radial-gradient(circle,#ffffff1f 1.3px,#0000 1.7px) 0 0/7px 7px,#34296a}
+.main5 .cut img{--o:drop-shadow(2px 0 #fff) drop-shadow(-2px 0 #fff) drop-shadow(0 -2px #fff);filter:grayscale(1) contrast(1.08) var(--o);transform-origin:50% 100%;transition:transform .2s var(--ease-out),filter .2s ease;scale:1!important}
+.main5 .ph svg{transition:transform .2s var(--ease-out),color .18s ease}
+.main5 a:focus-visible .cut img{transform:scale(1.25);filter:grayscale(0) contrast(1) var(--o)}
+@media(hover:hover) and (pointer:fine){
+.main5 a:hover .cut img{transform:scale(1.25);filter:grayscale(0) contrast(1) var(--o);transition:transform .3s cubic-bezier(.3,1.45,.5,1),filter .22s ease}
+.main5 a:hover .ph svg{transform:translateY(-62%) scale(1.7);transition-duration:.3s;transition-timing-function:cubic-bezier(.3,1.45,.5,1)}}
 
 /* panels wait until their group scrolls in, then fill corner to corner */
 @keyframes ink{from{clip-path:polygon(-25% 0,0 0,-25% 100%,-25% 100%)}to{clip-path:polygon(-25% 0,125% 0,100% 100%,-25% 100%)}}
@@ -210,12 +219,12 @@ header{view-transition-name:head}::view-transition-group(head){z-index:2}
 ::view-transition-old(root),::view-transition-new(root){animation-duration:.2s}
 ::view-transition-group(panel){animation-duration:.42s;animation-timing-function:var(--ease-out)}
 ::view-transition-old(panel),::view-transition-new(panel){height:100%;width:100%;object-fit:cover;animation-duration:.24s}
-@media(prefers-reduced-motion:reduce){#toast,#toast.on{transform:translate(-50%,0)}#ask[open],#langs,#lang svg,.tile b,.vol,.me,.me img,.ph::before,.art .pic>*,.main5 .pic::after{transition:none}.tile img,.main5 img{transition:filter .22s ease}button:active,.btn:active,.me:active{transform:none}.me:hover img{rotate:none}.tile.hit b,.tile:hover b,.art:hover .pic>*{transform:none}.hit img,.tile:hover img,.rels a:hover img,.main5 a:hover img{scale:1}}
+@media(prefers-reduced-motion:reduce){#toast,#toast.on{transform:translate(-50%,0)}#ask[open],#langs,#lang svg,.tile b,.vol,.me,.me img,.ph::before,.art .pic>*{transition:none}.tile img,.main5 img{transition:filter .22s ease}button:active,.btn:active,.me:active{transform:none}.me:hover img{rotate:none}.tile.hit b,.tile:hover b,.art:hover .pic>*{transform:none}.hit img,.tile:hover img,.rels a:hover img,.main5 a:hover img{scale:1}}
 
 @media(max-width:820px){
 header{top:-110px;height:auto;flex-wrap:wrap;padding-block:12px 0;gap:4px 12px}.logo{margin-right:auto}nav{order:7;width:calc(100% + 16px);justify-content:space-between;margin:0 -8px}nav a{padding:0 8px}#q{flex:1 1 150px;order:5}header .gear{order:6}header .me{margin-left:0}
 .hero,.open{grid-template-columns:minmax(0,1fr);min-height:0}.hero .pic,.open .pic{min-height:0;aspect-ratio:1.05;height:auto}.hero .say,.who{padding:0 20px 40px}.hero .say{gap:14px;padding-top:22px}.who{padding-top:22px}.side{position:static}.toc{display:none}
-.main5{grid-template-columns:minmax(0,1fr);gap:26px}.main5 .pic{aspect-ratio:2.5}.main5 a{text-align:left}.main5 p{padding:0}
+.main5{grid-template-columns:minmax(0,1fr);gap:26px}.main5 .pic{aspect-ratio:1.6}.main5 a{text-align:left}.main5 p{padding:0}
 .duo,.duo.rev,.bio{grid-template-columns:minmax(0,1fr)}.duo.rev .side{order:0}.toc{position:static;grid-auto-flow:row}
 .wall{grid-template-columns:repeat(2,1fr)}.trio{grid-template-columns:repeat(2,1fr)}.trio .art:first-child{grid-column:span 2}.crop{grid-template-columns:120px minmax(0,1fr)}}
 @media(max-width:480px){header{column-gap:6px}.logo{font-size:clamp(20px,6.6vw,26px)}#lang{padding:0 6px;gap:6px}.kv{grid-template-columns:92px minmax(0,1fr);row-gap:0}.kv>.row{grid-column:2;justify-content:end}.gear{padding:0}.tile b{font-size:21px}}
@@ -228,9 +237,9 @@ nav a{min-width:44px}.logo{padding-block:9px}#q,.filters select{font-size:16px}
 footer{display:grid;grid-template-columns:88px minmax(0,1fr);gap:4px 20px;align-items:start}footer .me img{width:88px;height:88px}.own{grid-column:1/-1;justify-self:end;min-width:44px;margin-bottom:-20px}
 input[type=range]{height:44px}.tools button,.pick button{min-height:44px}.sq{width:44px}}
 /* one large, then pairs: five main characters without five full screens of scrolling */
-@media(max-width:600px){.main5{grid-template-columns:repeat(2,minmax(0,1fr));gap:22px 6px}.main5 a:first-child{grid-column:span 2}.main5 a:first-child .pic{aspect-ratio:1.7}.main5 .pic{aspect-ratio:1.35}.main5 h3{margin:10px 0 2px}
+@media(max-width:600px){.main5{grid-template-columns:repeat(2,minmax(0,1fr));gap:22px 6px}.main5 a:first-child{grid-column:span 2}.main5 a:first-child .pic{aspect-ratio:1.3}.main5 .pic{aspect-ratio:1}.main5 h3{margin:10px 0 2px}
 .kv:has(select){grid-template-columns:minmax(0,1fr) 44px}.kv:has(select)>:nth-child(1){grid-area:1/1}.kv:has(select)>:nth-child(2){grid-area:2/1/3/3}.kv:has(select)>:nth-child(3){grid-area:1/2}.kv:has(select){row-gap:6px;margin-bottom:14px}
-.crop{grid-template-columns:minmax(0,1fr)}.crop>div:first-child{grid-template-columns:1fr 1.7fr}}
+.crop{grid-template-columns:minmax(0,1fr)}.crop>div:first-child{grid-template-columns:1fr 1.12fr}}
 /* touch has no hover: a press answers at once, and colour arrives as a picture nears the middle of the screen */
 @media(hover:none){
 a:active .ph::before{transform:none;transition-duration:.12s}a:active .ph svg{color:var(--si,var(--on))}.tile:active b{transform:scale(1.35)}a:active .vol{transform:rotateY(10deg)}
@@ -243,3 +252,7 @@ a:active .ph::before{transform:none;transition-duration:.12s}a:active .ph svg{co
 h1,h2,.text blockquote{text-wrap:balance}
 #uns{color:#a8231b;font-size:14.5px;order:1}.bar .del{order:2}
 @media(max-width:480px){#uns{order:-1;flex-basis:100%;line-height:1}}
+@media(hover:none){.main5 .cut img{transform:none}.main5 a:active .cut img{transform:scale(1.12)}
+@supports(animation-timeline:view()){@media(prefers-reduced-motion:no-preference){@keyframes colourcut{from{filter:grayscale(1) contrast(1.08) var(--o)}to{filter:grayscale(0) contrast(1) var(--o)}}.main5 .cut img{animation-name:colourcut}}}
+@supports not (animation-timeline:view()){.main5 .cut img{filter:var(--o)}}}
+@media(prefers-reduced-motion:reduce){.main5 .cut img,.main5 a:hover .cut img{transform:none;transition:filter .22s ease}.main5 .ph svg,.main5 a:hover .ph svg{transform:none;transition:none}}
