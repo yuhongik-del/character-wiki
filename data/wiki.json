@@ -2,20 +2,26 @@
  "characters": [
   {
    "id": "ex-char-1-br",
-   "sample": true,
    "created": 1798382000000,
-   "updated": 1798382000000,
-   "name": "Character 01",
+   "updated": 1798643035931,
+   "name": "Angelica",
    "sub": "",
    "line": "A short introduction goes here.",
    "color": "",
    "world": "sample-p1",
    "tags": [],
    "pin": true,
-   "portrait": null,
-   "px": 50,
-   "py": 20,
-   "pz": 1,
+   "portrait": {
+    "id": "yj2kgzomaq-png",
+    "t": "asww4upm2w-webp",
+    "w": 2048,
+    "h": 2048,
+    "cap": "",
+    "cut": true
+   },
+   "px": 44,
+   "py": 13,
+   "pz": 1.45,
    "fields": [
     {
      "k": "Age",
@@ -65,7 +71,8 @@
      "t": "Background",
      "b": "Tell the longer story here. Hide endings and secrets ||behind a spoiler like this||."
     }
-   ]
+   ],
+   "ey": 35
   },
   {
    "id": "ex-char-2-1d",
