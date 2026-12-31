@@ -281,19 +281,16 @@
   },
   {
    "id": "ex-char-6-2",
-   "sample": true,
-   "created": 1798382300000,
-   "updated": 1798382300000,
    "name": "Character 06",
    "sub": "",
    "line": "",
    "color": "",
    "world": "sample-p1",
-   "tags": [],
-   "pin": false,
+   "pin": true,
    "portrait": null,
    "px": 50,
    "py": 20,
+   "ey": 42,
    "pz": 1,
    "fields": [],
    "rels": [],
@@ -302,7 +299,10 @@
      "t": "Overview",
      "b": "Introduce the character here: who they are, where they first appear, and what people notice first."
     }
-   ]
+   ],
+   "tags": [],
+   "updated": 1798720963469,
+   "created": 1798382300000
   },
   {
    "id": "ex-char-7-3",
